@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数智纪元：全球共治终章</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e5f0f9 0%, #f0f8fb 50%, #e8f4f8 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .game-container {
+            width: 100%;
+            max-width: 1000px;
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(100, 150, 200, 0.12);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        .game-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: linear-gradient(90deg, #2d3748, #38b2ac, #4299e1, #9f7aea, #2d3748);
+        }
+        .game-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .game-title {
+            font-size: 36px;
+            color: #2d3748;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .game-stage {
+            font-size: 18px;
+            color: #718096;
+            background: #f5fafe;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        .story-container {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 40px;
+            line-height: 2.1;
+            color: #4a5568;
+            font-size: 19px;
+            border: 1px solid #eaf6fa;
+            position: relative;
+        }
+        .highlight {
+            color: #38b2ac;
+            font-weight: 600;
+        }
+        .random-event-tag {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #4299e1;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 45px;
+        }
+        .choice-card {
+            background: linear-gradient(135deg, #f5fafe 0%, #eaf6fa 100%);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .choice-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(56, 178, 172, 0.15);
+            background: linear-gradient(135deg, #38b2ac 0%, #4299e1 100%);
+            color: white;
+        }
+        .choice-card:hover .choice-title {
+            color: white;
+        }
+        .choice-card:hover .choice-desc {
+            color: #f0f8fb;
+        }
+        .choice-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+        .choice-desc {
+            font-size: 15px;
+            color: #718096;
+            line-height: 1.7;
+        }
+        .status-panel {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #eaf6fa;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+        .status-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .status-label {
+            font-size: 15px;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+        .status-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4299e1;
+        }
+        .game-hint {
+            text-align: center;
+            color: #a0aec0;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        .end-screen {
+            padding: 40px;
+            text-align: center;
+            line-height: 2.2;
+        }
+        .end-title {
+            font-size: 32px;
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+        .end-revelation {
+            background: #fdf2f8;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            font-size: 18px;
+            color: #4a5568;
+        }
+        .restart-btn {
+            margin-top: 30px;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #38b2ac, #4299e1);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .restart-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(56, 178, 172, 0.2);
+        }
+        @media (max-width: 768px) {
+            .game-container {
+                padding: 30px 20px;
+            }
+            .game-title {
+                font-size: 28px;
+            }
+            .story-container {
+                padding: 25px 20px;
+                font-size: 17px;
+            }
+            .status-panel {
+                padding: 20px;
+            }
+            .status-value {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">数智纪元：全球共治终章</h1>
+            <div class="game-stage" id="stageText">关卡 1：技术开源抉择</div>
+        </div>
+
+        <div class="story-container" id="storyBox">
+            你是<span class="highlight">联合国数字经济治理署</span>总干事，主导「全球5G工业互联+绿色智造」旗舰项目。项目启动首日，中美欧日韩五国代表团提出核心技术分配方案，你必须决策：<br><br>
+            技术是数字经济的命脉，你的选择将直接决定全球产业链的底层逻辑，以及发展中国家的命运。
+        </div>
+
+        <div class="choice-grid" id="choiceGrid">
+            <div class="choice-card" onclick="makeChoice(1)">
+                <div class="choice-title">方案一：寡头联盟，专利垄断</div>
+                <div class="choice-desc">联合中美欧技术巨头，组建专利联盟，对发展中国家收取高额授权费，垄断产业链顶端利润</div>
+            </div>
+            <div class="choice-card" onclick="makeChoice(2)">
+                <div class="choice-title">方案二：南北分治，阵营对立</div>
+                <div class="choice-desc">联合发展中国家组建「南方技术联盟」，排斥发达国家技术，靠政策补贴实现弯道超车</div>
+            </div>
+            <div class="choice-card" onclick="makeChoice(3)">
+                <div class="choice-title">方案三：多边开源，技术普惠</div>
+                <div class="choice-desc">推动全球技术开源平台建设，免费向欠发达国家开放核心
